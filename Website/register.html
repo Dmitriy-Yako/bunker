@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Убежище - Вход</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav id="main-nav" class="hidden">
+        <div class="nav-logo">УБЕЖИЩЕ</div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="showTab('tab-rules')">Правила</button>
+            <button class="nav-btn" onclick="showTab('tab-create')">Создать комнату</button>
+            <button class="nav-btn" onclick="showTab('tab-join')">Присоединиться</button>
+        </div>
+        <div class="nav-profile">
+            <button class="nav-btn profile-btn" onclick="showTab('tab-profile')">
+                👤 <span id="nav-username">Гость</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+
+        <!-- БЛОК АВТОРИЗАЦИИ -->
+        <div id="auth-container" class="container auth-box">
+            <h1>Вход в Убежище</h1>
+
+            <div class="auth-tabs">
+                <button id="btn-tab-login" class="tab-switcher active" onclick="switchAuthMode('login')">Вход</button>
+                <button id="btn-tab-register" class="tab-switcher" onclick="switchAuthMode('register')">Регистрация</button>
+            </div>
+
+            <!-- Форма Входа -->
+            <div id="form-login" class="auth-form active">
+                <input type="text" id="login-nick" placeholder="Никнейм">
+                <input type="password" id="login-pass" placeholder="Пароль">
+                <div id="login-error" class="error-msg"></div>
+                <button class="btn-primary" onclick="handleLogin()">Войти</button>
+            </div>
+
+            <!-- Форма Регистрации -->
+            <div id="form-register" class="auth-form">
+                <input type="text" id="reg-nick" placeholder="Никнейм">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-pass" placeholder="Пароль">
+                <div id="reg-error" class="error-msg"></div>
+                <button class="btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+            </div>
+        </div>
+
+        <!-- БЛОК ПРИЛОЖЕНИЯ -->
+        <div id="app-content" class="hidden content-wrapper">
+
+            <!-- Вкладка: ПРАВИЛА -->
+            <div id="tab-rules" class="content-tab active">
+                <div class="card glass-card rules-container">
+                    <h2>📜 Правила Убежища</h2>
+
+                    <div class="rule-section intro">
+                        <p><strong>Суть игры:</strong> попасть в убежище, доказав свою полезность, используя карты характеристик.</p>
+                        <p class="meta-info">👥 Игроков: 4-16 | 🔞 Возраст: 16+</p>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>🎮 Этапы игры</h3>
+                        <ol>
+                            <li><strong>Подготовка:</strong> Раскрывается тип Убежища и Апокалипсиса. Каждому игроку выдаются закрытые карты: <em>Профессия, Био-характеристика, Здоровье, Характер, Хобби, Фобия, Доп. инфо, Знание, Багаж, Мутация</em>. Также
+                                раздаются карты <em>Действия</em> и <em>Условия</em>.</li>
+                            <li><strong>Знакомство:</strong> Игроки изучают карты. По кругу называют свою Профессию (она лежит открытой).</li>
+                            <li><strong>Раскрытие:</strong> Игроки по очереди открывают выбранные характеристики. Количество карт за раунд зависит от числа игроков (см. таблицу внизу).</li>
+                            <li><strong>Защита:</strong> У каждого есть <strong>30 секунд</strong>, чтобы доказать свою пользу для убежища.</li>
+                            <li><strong>Голосование:</strong> Игроки голосуют за изгнание самого бесполезного участника. Изгнанный покидает игру. Начинается новый раунд.</li>
+                            <li><strong>Финал:</strong> Когда оставшихся игроков становится столько же, сколько мест в Убежище, разыгрывается финал выживания.</li>
+                        </ol>
+                    </div>
+
+                    <div class="rule-block highlight-box">
+                        <h3>🧬 Новая механика: Мутация</h3>
+                        <p>Мутация привязана к типу Апокалипсиса. Она может быть положительной, нейтральной или отрицательной. Используйте её с умом!</p>
+                    </div>
+
+                    <div class="rule-grid">
+                        <div class="rule-card-mini">
+                            <h4>🃏 Карта Условия</h4>
+                            <p>Срабатывает автоматически при выполнении условия (например, "Если вас выгнали").</p>
+                        </div>
+                        <div class="rule-card-mini">
+                            <h4>⚡ Карта Действия</h4>
+                            <p>Активируется игроком в любой момент по желанию.</p>
+                        </div>
+                    </div>
+                    <p class="small-text">*Карты раскрываются при использовании. Бывают одноразовыми и многоразовыми.</p>
+
+                    <div class="rule-block">
+                        <h3>🏚️ Исследование Убежища</h3>
+                        <p>Каждый раунд в убежище находится новый предмет (лут). Игрок с подходящей характеристикой может изучить его.</p>
+                        <ul>
+                            <li>При изучении игроку предлагаются <strong>3 закрытые карты</strong> на выбор.</li>
+                            <li>Выбранная карта дает бонус (например, найти полицейский участок).</li>
+                            <li>Предмет можно использовать <strong>1 раз за игру</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>⚠️ События (С 3-го раунда)</h3>
+                        <p>Происходит событие (например, "Нападение крыс"). Для победы нужна проверка навыков или предметов.</p>
+                        <ul>
+                            <li><span style="color:#4cd137">Успех:</span> Игрок получает награду, Убежище защищено.</li>
+                            <li><span style="color:#e84118">Провал:</span> Наказание (поломка убежища, потеря еды, смерть).</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>🗳️ Голосование и Время Хобби</h3>
+                        <p>На обсуждение дается <strong>1 минута</strong>. Если голоса разделились поровну — у кандидатов есть еще минута на защиту.</p>
+                        <p><strong>Хобби:</strong> Важно не только название хобби, но и срок занятий (например, "Бокс 5 лет" vs "Бокс 2 месяца").</p>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>🏆 Победа и Поражение</h3>
+                        <p>Вы побеждаете, если попали в список выживших в финале. Игроки, изгнанные на голосовании, проигрывают (если их не вернет карта).</p>
+                    </div>
+
+                    <!-- ТАБЛИЦА РАУНДОВ -->
+                    <!-- ТАБЛИЦА РАУНДОВ -->
+                    <div class="table-responsive">
+                        <h3>📊 Таблица раундов</h3>
+                        <table class="rules-table">
+                            <thead>
+                                <tr>
+                                    <th>Игроков</th>
+                                    <th>1 Раунд</th>
+                                    <th>2 Раунд</th>
+                                    <th>3 Раунд</th>
+                                    <th>4 Раунд</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-legend">
+                            <p><span class="blue-val">●</span> — Открыть характеристик</p>
+                            <p><span class="red-val">●</span> — Изгнать игроков</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Вкладка: СОЗДАТЬ КОМНАТУ -->
+            <div id="tab-create" class="content-tab">
+                <div class="card glass-card create-room-card">
+                    <h2>🏗️ Создание комнаты</h2>
+
+                    <div class="slider-container">
+                        <label for="player-slider">Количество игроков:</label>
+                        <div class="slider-value-display">
+                            <span id="slider-val">4</span> игрока
+                        </div>
+
+                        <input type="range" id="player-slider" min="4" max="16" value="4" oninput="updateSliderValue(this.value)">
+
+                        <div class="slider-labels">
+                            <span>4</span>
+                            <span>16</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="createRoom()">Создать лобби</button>
+                </div>
+            </div>
+
+            <!-- Вкладка: ПРИСОЕДИНИТЬСЯ -->
+            <div id="tab-join" class="content-tab">
+                <div class="card glass-card">
+                    <h2>🔍 Поиск игры</h2>
+                    <p>Введите код комнаты, который вам сообщил создатель:</p>
+
+                    <input type="text" id="join-code-input" placeholder="Например: A7X9B" style="text-transform: uppercase;">
+
+                    <div id="join-error" class="error-msg"></div>
+
+                    <button class="btn-primary" onclick="joinRoom()">ВОЙТИ В КОМНАТУ</button>
+                </div>
+            </div>
+
+            <!-- Вкладка: ПРОФИЛЬ -->
+            <div id="tab-profile" class="content-tab">
+                <div class="card glass-card profile-card">
+                    <div class="profile-header">
+                        <div class="avatar-circle">👤</div>
+                        <div class="profile-info">
+                            <h2 id="profile-nick">Никнейм</h2>
+                            <p id="profile-email">email@example.com</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-games">0</span>
+                            <span class="stat-label">Игр сыграно</span>
+                        </div>
+                        <div class="stat-item win">
+                            <span class="stat-value" id="stat-wins">0</span>
+                            <span class="stat-label">Побед</span>
+                        </div>
+                        <div class="stat-item lose">
+                            <span class="stat-value" id="stat-losses">0</span>
+                            <span class="stat-label">Поражений</span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary" style="margin-top: 20px;" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <!-- Твои скрипты -->
+    <script src="script.js"></script>
+    <script src="client-socket.js"></script>
+
+</body>
+
+</html>

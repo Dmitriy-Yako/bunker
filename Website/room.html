@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Убежище - Лобби</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="room.css">
+</head>
+
+<body>
+
+    <div class="lobby-wrapper">
+
+        <!-- Верхняя панель с кодом -->
+        <header class="lobby-header glass-card">
+            <div class="room-info">
+                <span class="label">Код комнаты:</span>
+                <span id="room-code-display" class="code-value">LOADING...</span>
+            </div>
+            <button class="btn-secondary small-btn" onclick="copyCode()">Копировать</button>
+        </header>
+
+        <!-- Сетка игроков -->
+        <div class="players-grid-container glass-card">
+            <h2>Игроки в лобби</h2>
+            <div id="players-grid" class="players-grid">
+                <!-- Сюда JavaScript добавит слоты -->
+            </div>
+        </div>
+
+        <!-- Нижняя панель управления -->
+        <footer class="lobby-footer glass-card">
+            <div class="status-block">
+                <div class="player-count">
+                    Игроков: <span id="current-players">0</span> / <span id="max-players">0</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <!-- ТЕСТОВЫЕ КНОПКИ -->
+                <button class="btn-secondary" onclick="simulateJoin()">+ Добавить бота</button>
+                <button class="btn-secondary danger-btn" onclick="removeLastBot()">- Удалить бота</button>
+
+                <!-- Кнопка старта -->
+                <button id="start-btn" class="btn-primary" onclick="tryStartGame()">НАЧАТЬ ИГРУ</button>
+            </div>
+            <div id="start-error" class="error-msg"></div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+    <script src="room.js"></script>
+    <script src="client-socket.js"></script>
+</body>
+
+</html>

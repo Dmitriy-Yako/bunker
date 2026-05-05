@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Убежище - Вход</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav id="main-nav" class="hidden">
+        <div class="nav-logo">УБЕЖИЩЕ</div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="showTab('tab-rules')">Правила</button>
+            <button class="nav-btn" onclick="showTab('tab-create')">Создать комнату</button>
+            <button class="nav-btn" onclick="showTab('tab-join')">Присоединиться</button>
+        </div>
+        <div class="nav-profile">
+            <button class="nav-btn profile-btn" onclick="showTab('tab-profile')">
+                👤 <span id="nav-username">Гость</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+
+        <!-- БЛОК АВТОРИЗАЦИИ -->
+        <div id="auth-container" class="container auth-box">
+            <h1>Вход в Убежище</h1>
+
+            <div class="auth-tabs">
+                <button id="btn-tab-login" class="tab-switcher active" onclick="switchAuthMode('login')">Вход</button>
+                <button id="btn-tab-register" class="tab-switcher" onclick="switchAuthMode('register')">Регистрация</button>
+            </div>
+
+            <!-- Форма Входа -->
+            <div id="form-login" class="auth-form active">
+                <input type="text" id="login-nick" placeholder="Никнейм">
+                <input type="password" id="login-pass" placeholder="Пароль">
+                <div id="login-error" class="error-msg"></div>
+                <button class="btn-primary" onclick="handleLogin()">Войти</button>
+            </div>
+
+            <!-- Форма Регистрации -->
+            <div id="form-register" class="auth-form">
+                <input type="text" id="reg-nick" placeholder="Никнейм">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-pass" placeholder="Пароль">
+                <div id="reg-error" class="error-msg"></div>
+                <button class="btn-primary" onclick="handleRegister()">Создать аккаунт</button>
+            </div>
+        </div>
+
+        <!-- БЛОК ПРИЛОЖЕНИЯ -->
+        <div id="app-content" class="hidden content-wrapper">
+
+            <!-- Вкладка: ПРАВИЛА -->
+            <div id="tab-rules" class="content-tab active">
+                <div class="card glass-card rules-container">
+                    <h2>📜 Правила Убежища</h2>
+
+                    <div class="rule-section intro">
+                        <p><strong>Суть игры:</strong> попасть в убежище, доказав свою полезность, используя карты характеристик.</p>
+                        <p class="meta-info">👥 Игроков: 4-16 | 🔞 Возраст: 16+</p>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>🎮 Этапы игры</h3>
+                        <ol>
+                            <li><strong>Подготовка:</strong> Раскрывается тип Убежища и Апокалипсиса. Каждому игроку выдаются закрытые карты: <em>Профессия, Био-характеристика, Здоровье, Характер, Хобби, Фобия, Доп. инфо, Знание, Багаж, Мутация</em>. Также
+                                раздаются карты <em>Действия</em> и <em>Условия</em>.</li>
+                            <li><strong>Знакомство:</strong> Игроки изучают карты. По кругу называют свою Профессию (она лежит открытой).</li>
+                            <li><strong>Раскрытие:</strong> Игроки по очереди открывают выбранные характеристики. Количество карт за раунд зависит от числа игроков (см. таблицу внизу).</li>
+                            <li><strong>Защита:</strong> У каждого есть <strong>30 секунд</strong>, чтобы доказать свою пользу для убежища.</li>
+                            <li><strong>Голосование:</strong> Игроки голосуют за изгнание самого бесполезного участника. Изгнанный покидает игру. Начинается новый раунд.</li>
+                            <li><strong>Финал:</strong> Когда оставшихся игроков становится столько же, сколько мест в Убежище, разыгрывается финал выживания.</li>
+                        </ol>
+                    </div>
+
+                    <div class="rule-block highlight-box">
+                        <h3>🧬 Новая механика: Мутация</h3>
+                        <p>Мутация привязана к типу Апокалипсиса. Она может быть положительной, нейтральной или отрицательной. Используйте её с умом!</p>
+                    </div>
+
+                    <div class="rule-grid">
+                        <div class="rule-card-mini">
+                            <h4>🃏 Карта Условия</h4>
+                            <p>Срабатывает автоматически при выполнении условия (например, "Если вас выгнали").</p>
+                        </div>
+                        <div class="rule-card-mini">
+                            <h4>⚡ Карта Действия</h4>
+                            <p>Активируется игроком в любой момент по желанию.</p>
+                        </div>
+                    </div>
+                    <p class="small-text">*Карты раскрываются при использовании. Бывают одноразовыми и многоразовыми.</p>
+
+                    <div class="rule-block">
+                        <h3>🏚️ Исследование Убежища</h3>
+                        <p>Каждый раунд в убежище находится новый предмет (лут). Игрок с подходящей характеристикой может изучить его.</p>
+                        <ul>
+                            <li>При изучении игроку предлагаются <strong>3 закрытые карты</strong> на выбор.</li>
+                            <li>Выбранная карта дает бонус (например, найти полицейский участок).</li>
+                            <li>Предмет можно использовать <strong>1 раз за игру</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>⚠️ События (С 3-го раунда)</h3>
+                        <p>Происходит событие (например, "Нападение крыс"). Для победы нужна проверка навыков или предметов.</p>
+                        <ul>
+                            <li><span style="color:#4cd137">Успех:</span> Игрок получает награду, Убежище защищено.</li>
+                            <li><span style="color:#e84118">Провал:</span> Наказание (поломка убежища, потеря еды, смерть).</li>
+                        </ul>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>🗳️ Голосование и Время Хобби</h3>
+                        <p>На обсуждение дается <strong>1 минута</strong>. Если голоса разделились поровну — у кандидатов есть еще минута на защиту.</p>
+                        <p><strong>Хобби:</strong> Важно не только название хобби, но и срок занятий (например, "Бокс 5 лет" vs "Бокс 2 месяца").</p>
+                    </div>
+
+                    <div class="rule-block">
+                        <h3>🏆 Победа и Поражение</h3>
+                        <p>Вы побеждаете, если попали в список выживших в финале. Игроки, изгнанные на голосовании, проигрывают (если их не вернет карта).</p>
+                    </div>
+
+                    <!-- ТАБЛИЦА РАУНДОВ -->
+                    <!-- ТАБЛИЦА РАУНДОВ -->
+                    <div class="table-responsive">
+                        <h3>📊 Таблица раундов</h3>
+                        <table class="rules-table">
+                            <thead>
+                                <tr>
+                                    <th>Игроков</th>
+                                    <th>1 Раунд</th>
+                                    <th>2 Раунд</th>
+                                    <th>3 Раунд</th>
+                                    <th>4 Раунд</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">0</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">1</span></td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">1</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">2</span>/<span class="red-val">2</span></td>
+                                    <td><span class="blue-val">1</span>/<span class="red-val">2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-legend">
+                            <p><span class="blue-val">●</span> — Открыть характеристик</p>
+                            <p><span class="red-val">●</span> — Изгнать игроков</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Вкладка: СОЗДАТЬ КОМНАТУ -->
+            <div id="tab-create" class="content-tab">
+                <div class="card glass-card create-room-card">
+                    <h2>🏗️ Создание комнаты</h2>
+
+                    <div class="slider-container">
+                        <label for="player-slider">Количество игроков:</label>
+                        <div class="slider-value-display">
+                            <span id="slider-val">4</span> игрока
+                        </div>
+
+                        <input type="range" id="player-slider" min="4" max="16" value="4" oninput="updateSliderValue(this.value)">
+
+                        <div class="slider-labels">
+                            <span>4</span>
+                            <span>16</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="createRoom()">Создать лобби</button>
+                </div>
+            </div>
+
+            <!-- Вкладка: ПРИСОЕДИНИТЬСЯ -->
+            <div id="tab-join" class="content-tab">
+                <div class="card glass-card">
+                    <h2>🔍 Поиск игры</h2>
+                    <p>Введите код комнаты, который вам сообщил создатель:</p>
+
+                    <input type="text" id="join-code-input" placeholder="Например: A7X9B" style="text-transform: uppercase;">
+
+                    <div id="join-error" class="error-msg"></div>
+
+                    <button class="btn-primary" onclick="joinRoom()">ВОЙТИ В КОМНАТУ</button>
+                </div>
+            </div>
+
+            <!-- Вкладка: ПРОФИЛЬ -->
+            <div id="tab-profile" class="content-tab">
+                <div class="card glass-card profile-card">
+                    <div class="profile-header">
+                        <div class="avatar-circle">👤</div>
+                        <div class="profile-info">
+                            <h2 id="profile-nick">Никнейм</h2>
+                            <p id="profile-email">email@example.com</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="stat-games">0</span>
+                            <span class="stat-label">Игр сыграно</span>
+                        </div>
+                        <div class="stat-item win">
+                            <span class="stat-value" id="stat-wins">0</span>
+                            <span class="stat-label">Побед</span>
+                        </div>
+                        <div class="stat-item lose">
+                            <span class="stat-value" id="stat-losses">0</span>
+                            <span class="stat-label">Поражений</span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary" style="margin-top: 20px;" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+
+ 
+css
+
+
+:root {
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --accent: #e94560;
+    --accent-hover: #ff2e63;
+    --text-main: #ffffff;
+    --text-secondary: #b2b2b2;
+    --input-bg: #0f3460;
+    --nav-height: 60px;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+nav {
+    height: var(--nav-height);
+    background-color: rgba(22, 33, 62, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.nav-logo {
+    font-weight: bold;
+    color: var(--accent);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile-btn {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.profile-btn:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+.main-wrapper {
+    padding-top: var(--nav-height);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.app-active .main-wrapper {
+    align-items: flex-start;
+    padding-top: 80px;
+}
+
+.auth-box {
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.tab-switcher {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #777;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.tab-switcher.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+.auth-form {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+input,
+select.game-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: var(--input-bg);
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+input:focus,
+select.game-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, var(--accent), var(--accent-hover));
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    border-color: white;
+    color: white;
+}
+
+.error-msg {
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    min-height: 1.2em;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.content-tab {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.content-tab.active {
+    display: block;
+}
+
+.glass-card {
+    background: rgba(22, 33, 62, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card h2 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 20px;
+}
+
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    margin-right: 20px;
+    color: white;
+}
+
+.profile-info h2 {
+    margin: 0;
+    color: white;
+}
+
+.profile-info p {
+    margin: 5px 0 0;
+    color: var(--text-secondary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-top: 5px;
+    display: block;
+}
+
+.stat-item.win .stat-value {
+    color: #4cd137;
+}
+
+.stat-item.lose .stat-value {
+    color: #e84118;
+}
+
+
+/* --- СТИЛИ ДЛЯ ПРАВИЛ --- */
+
+.rules-container {
+    max-height: 80vh;
+    /* Ограничение высоты */
+    overflow-y: auto;
+    /* Прокрутка внутри карточки */
+    line-height: 1.6;
+}
+
+
+/* Кастомный скроллбар */
+
+.rules-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.rules-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.rules-container::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+.rule-section.intro {
+    background: rgba(233, 69, 96, 0.1);
+    padding: 15px;
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.meta-info {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.rule-block {
+    margin-bottom: 25px;
+}
+
+.rule-block h3 {
+    color: var(--accent);
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.rule-block ol,
+.rule-block ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.rule-block li {
+    margin-bottom: 8px;
+}
+
+
+/* Блок мутации */
+
+.highlight-box {
+    background: linear-gradient(45deg, rgba(15, 52, 96, 0.5), rgba(22, 33, 62, 0.8));
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--input-bg);
+}
+
+
+/* Сетка для карт действия/условия */
+
+.rule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.rule-card-mini {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.rule-card-mini h4 {
+    margin: 0 0 5px 0;
+    color: #fff;
+}
+
+.small-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+
+/* Таблица */
+
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.rules-table th,
+.rules-table td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: center;
+}
+
+.rules-table th {
+    background-color: var(--input-bg);
+    color: var(--accent);
+}
+
+.rules-table tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.legend {
+    margin-top: 5px;
+    text-align: right;
+}
+
+
+/* --- ЦВЕТА ДЛЯ ТАБЛИЦЫ ПРАВИЛ --- */
+
+.blue-val {
+    color: #4da6ff;
+    /* Яркий синий */
+    font-weight: bold;
+}
+
+.red-val {
+    color: #ff4d4d;
+    /* Яркий красный */
+    font-weight: bold;
+}
+
+
+/* Легенда под таблицей */
+
+.table-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.table-legend p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* --- СТИЛИ ДЛЯ СОЗДАНИЯ КОМНАТЫ --- */
+
+.create-room-card {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.slider-container {
+    margin: 30px 0;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.slider-container label {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+.slider-value-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+
+/* Стилизация самого ползунка (Range Input) */
+
+input[type=range] {
+    -webkit-appearance: none;
+    /* Убираем стандартный стиль браузера */
+    width: 100%;
+    background: transparent;
+    margin: 10px 0;
+}
+
+input[type=range]:focus {
+    outline: none;
+    border: none;
+    /* Убираем рамку фокуса, которую мы задавали для обычных инпутов */
+    box-shadow: none;
+}
+
+
+/* Дорожка ползунка (Chrome/Safari/Edge) */
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    cursor: pointer;
+    background: #0f3460;
+    border-radius: 5px;
+}
+
+
+/* Бегунок (Chrome/Safari/Edge) */
+
+input[type=range]::-webkit-slider-thumb {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -8px;
+    /* Центрируем бегунок относительно дорожки */
+    box-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+    transition: transform 0.1s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+
+/* Дорожка ползунка (Firefox) */
+
+input[type=range]::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    cursor: pointer;
+    background: #0f3460;
+    border-radius: 5px;
+}
+
+
+/* Бегунок (Firefox) */
+
+input[type=range]::-moz-range-thumb {
+    height: 24px;
+    width: 24px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    padding: 0 2px;
+}
+
+
+
+js
+
+
+
+// --- ГЛОБАЛЬНОЕ СОСТОЯНИЕ ---
+let currentUser = null;
+
+// Инициализация при загрузке страницы
+document.addEventListener('DOMContentLoaded', () => {
+    // Принудительно скрываем контент приложения при старте
+    document.getElementById('app-content').classList.add('hidden');
+    document.getElementById('main-nav').classList.add('hidden');
+    document.getElementById('auth-container').classList.remove('hidden');
+
+    // Проверяем, какая вкладка авторизации активна (по умолчанию вход)
+    switchAuthMode('login');
+
+    // --- ДОБАВЛЕНИЕ ОБРАБОТКИ ENTER ---
+
+    // Для формы ВХОДА
+    const loginInputs = document.querySelectorAll('#form-login input');
+    loginInputs.forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleLogin();
+            }
+        });
+    });
+
+    // Для формы РЕГИСТРАЦИИ
+    const regInputs = document.querySelectorAll('#form-register input');
+    regInputs.forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleRegister();
+            }
+        });
+    });
+});
+
+// --- ЛОГИКА АВТОРИЗАЦИИ ---
+
+function switchAuthMode(mode) {
+    // Сброс активных классов
+    document.getElementById('btn-tab-login').classList.remove('active');
+    document.getElementById('btn-tab-register').classList.remove('active');
+    document.getElementById('form-login').classList.remove('active');
+    document.getElementById('form-register').classList.remove('active');
+
+    // Очистка ошибок
+    document.getElementById('login-error').textContent = '';
+    document.getElementById('reg-error').textContent = '';
+
+    if (mode === 'login') {
+        document.getElementById('btn-tab-login').classList.add('active');
+        document.getElementById('form-login').classList.add('active');
+    } else {
+        document.getElementById('btn-tab-register').classList.add('active');
+        document.getElementById('form-register').classList.add('active');
+    }
+}
+
+function handleRegister() {
+    const nick = document.getElementById('reg-nick').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const pass = document.getElementById('reg-pass').value.trim();
+    const errorDiv = document.getElementById('reg-error');
+
+    if (!nick || !email || !pass) {
+        errorDiv.textContent = "Заполните все поля!";
+        return;
+    }
+
+    // Проверка существования
+    if (localStorage.getItem('user_' + nick)) {
+        errorDiv.textContent = "Этот никнейм уже занят!";
+        return;
+    }
+
+    // Создаем объект пользователя со статистикой
+    const newUser = {
+        nick: nick,
+        email: email,
+        password: pass,
+        stats: {
+            games: 0,
+            wins: 0,
+            losses: 0
+        }
+    };
+
+    localStorage.setItem('user_' + nick, JSON.stringify(newUser));
+
+    // Очищаем поля
+    document.getElementById('reg-nick').value = '';
+    document.getElementById('reg-email').value = '';
+    document.getElementById('reg-pass').value = '';
+
+    alert("Аккаунт успешно создан! Теперь войдите.");
+    switchAuthMode('login');
+}
+
+function handleLogin() {
+    const nick = document.getElementById('login-nick').value.trim();
+    const pass = document.getElementById('login-pass').value.trim();
+    const errorDiv = document.getElementById('login-error');
+
+    if (!nick || !pass) {
+        errorDiv.textContent = "Введите ник и пароль";
+        return;
+    }
+
+    const storedUser = localStorage.getItem('user_' + nick);
+
+    if (!storedUser) {
+        errorDiv.textContent = "Пользователь не найден";
+        return;
+    }
+
+    const userData = JSON.parse(storedUser);
+
+    if (userData.password !== pass) {
+        errorDiv.textContent = "Неверный пароль";
+        return;
+    }
+
+    // УСПЕШНЫЙ ВХОД
+    loginSuccess(userData);
+}
+
+// --- ЛОГИКА ИНТЕРФЕЙСА ПОСЛЕ ВХОДА ---
+
+function loginSuccess(user) {
+    currentUser = user;
+
+    // --- ВАЖНОЕ ИЗМЕНЕНИЕ: Сохраняем никнейм текущего пользователя ---
+    localStorage.setItem('current_user_nick', user.nick);
+    // ---------------------------------------------------------------
+
+    // 1. Переключаем видимость блоков
+    document.getElementById('auth-container').classList.add('hidden');
+    document.getElementById('main-nav').classList.remove('hidden');
+    document.getElementById('app-content').classList.remove('hidden');
+
+    // Добавляем класс body для смены выравнивания
+    document.body.classList.add('app-active');
+
+    // 2. Обновляем данные в интерфейсе
+    updateProfileUI();
+
+    // 3. Открываем вкладку Правил по умолчанию
+    showTab('tab-rules');
+}
+
+
+function updateProfileUI() {
+    if (!currentUser) return;
+
+    // Навигация
+    document.getElementById('nav-username').textContent = currentUser.nick;
+
+    // Профиль
+    document.getElementById('profile-nick').textContent = currentUser.nick;
+    document.getElementById('profile-email').textContent = currentUser.email;
+
+    // Статистика
+    document.getElementById('stat-games').textContent = currentUser.stats.games;
+    document.getElementById('stat-wins').textContent = currentUser.stats.wins;
+    document.getElementById('stat-losses').textContent = currentUser.stats.losses;
+}
+
+// Переключение вкладок внутри приложения
+function showTab(tabId) {
+    // Убираем активный класс у всех кнопок навигации (кроме профиля, он особый)
+    document.querySelectorAll('.nav-links .nav-btn').forEach(btn => btn.classList.remove('active'));
+
+    // Подсветка кнопок (простая логика)
+    if (tabId === 'tab-rules') document.querySelectorAll('.nav-links .nav-btn')[0].classList.add('active');
+    if (tabId === 'tab-create') document.querySelectorAll('.nav-links .nav-btn')[1].classList.add('active');
+    if (tabId === 'tab-join') document.querySelectorAll('.nav-links .nav-btn')[2].classList.add('active');
+    if (tabId === 'tab-profile') document.querySelector('.profile-btn').classList.add('active');
+
+    // Скрываем все табы контента
+    document.querySelectorAll('.content-tab').forEach(tab => tab.classList.remove('active'));
+
+    // Показываем нужный
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+}
+
+function logout() {
+    // Сброс состояния
+    currentUser = null;
+    document.body.classList.remove('app-active');
+
+    // Сброс полей ввода
+    document.getElementById('login-nick').value = '';
+    document.getElementById('login-pass').value = '';
+
+    // Переключение экранов
+    document.getElementById('app-content').classList.add('hidden');
+    document.getElementById('main-nav').classList.add('hidden');
+    document.getElementById('auth-container').classList.remove('hidden');
+
+    switchAuthMode('login');
+}
+
+// Функция обновления цифры при движении ползунка
+function updateSliderValue(val) {
+    document.getElementById('slider-val').textContent = val;
+}
+
+// Функция создания комнаты
+function createRoom() {
+    const playerCount = document.getElementById('player-slider').value;
+    const hostNick = localStorage.getItem('current_user_nick') || "Host";
+
+    // Генерируем код сразу здесь, чтобы знать, что сохранять
+    const roomCode = generateRoomCodeForSetup();
+
+    // 1. Создаем объект комнаты
+    const newRoom = {
+        code: roomCode,
+        maxPlayers: parseInt(playerCount),
+        players: [{ name: hostNick, isBot: false }], // Хост уже внутри
+        createdAt: Date.now()
+    };
+
+    // 2. Сохраняем в "Базу данных" (localStorage)
+    saveRoomToDatabase(newRoom);
+
+    // 3. Записываем текущие настройки для себя
+    localStorage.setItem('room_max_players', playerCount);
+    localStorage.setItem('room_code', roomCode);
+    localStorage.setItem('user_role', 'host'); // Помечаем, что мы хост
+
+    // Переход на страницу лобби
+    window.location.href = 'room.html';
+}
+
+// Вспомогательная функция генерации кода (дублируем логику из room.js или выносим в общее)
+function generateRoomCodeForSetup() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let result = '';
+    for (let i = 0; i < 5; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
+// Функция ПОДКЛЮЧЕНИЯ к комнате (НОВАЯ)
+function joinRoom() {
+    const inputCode = document.getElementById('join-code-input').value.trim().toUpperCase();
+    const errorDiv = document.getElementById('join-error');
+    const myNick = localStorage.getItem('current_user_nick');
+
+    if (!inputCode) {
+        errorDiv.textContent = "Введите код комнаты";
+        return;
+    }
+
+    // Ищем комнату в базе
+    const room = getRoomFromDatabase(inputCode);
+
+    if (!room) {
+        errorDiv.textContent = "Комната с таким кодом не найдена";
+        return;
+    }
+
+    // Проверка: не заполнена ли комната
+    if (room.players.length >= room.maxPlayers) {
+        errorDiv.textContent = "Комната уже полна";
+        return;
+    }
+
+    // Проверка: нет ли уже такого ника (простая защита)
+    const isAlreadyIn = room.players.some(p => p.name === myNick);
+    if (isAlreadyIn) {
+        errorDiv.textContent = "Вы уже в этой комнате!";
+        return;
+    }
+
+    // --- УСПЕШНОЕ ПОДКЛЮЧЕНИЕ ---
+
+    // 1. Добавляем себя в список игроков в "базе"
+    room.players.push({ name: myNick, isBot: false });
+    updateRoomInDatabase(room);
+
+    // 2. Настраиваем локальное хранилище для входа в лобби
+    localStorage.setItem('room_code', room.code);
+    localStorage.setItem('room_max_players', room.maxPlayers);
+    localStorage.setItem('user_role', 'client'); // Мы не хост
+
+    // 3. Переходим в лобби
+    window.location.href = 'room.html';
+}
+
+// --- ФУНКЦИИ РАБОТЫ С "БАЗОЙ ДАННЫХ" (LocalStorage) ---
+
+function saveRoomToDatabase(room) {
+    let rooms = JSON.parse(localStorage.getItem('active_rooms') || '{}');
+    rooms[room.code] = room;
+    localStorage.setItem('active_rooms', JSON.stringify(rooms));
+}
+
+function getRoomFromDatabase(code) {
+    let rooms = JSON.parse(localStorage.getItem('active_rooms') || '{}');
+    return rooms[code];
+}
+
+function updateRoomInDatabase(room) {
+    let rooms = JSON.parse(localStorage.getItem('active_rooms') || '{}');
+    rooms[room.code] = room;
+    localStorage.setItem('active_rooms', JSON.stringify(rooms));
+}
+
+
+
+room.html
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Убежище - Лобби</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="room.css">
+</head>
+
+<body>
+
+    <div class="lobby-wrapper">
+
+        <!-- Верхняя панель с кодом -->
+        <header class="lobby-header glass-card">
+            <div class="room-info">
+                <span class="label">Код комнаты:</span>
+                <span id="room-code-display" class="code-value">LOADING...</span>
+            </div>
+            <button class="btn-secondary small-btn" onclick="copyCode()">Копировать</button>
+        </header>
+
+        <!-- Сетка игроков -->
+        <div class="players-grid-container glass-card">
+            <h2>Игроки в лобби</h2>
+            <div id="players-grid" class="players-grid">
+                <!-- Сюда JavaScript добавит слоты -->
+            </div>
+        </div>
+
+        <!-- Нижняя панель управления -->
+        <footer class="lobby-footer glass-card">
+            <div class="status-block">
+                <div class="player-count">
+                    Игроков: <span id="current-players">0</span> / <span id="max-players">0</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <!-- ТЕСТОВЫЕ КНОПКИ -->
+                <button class="btn-secondary" onclick="simulateJoin()">+ Добавить бота</button>
+                <button class="btn-secondary danger-btn" onclick="removeLastBot()">- Удалить бота</button>
+
+                <!-- Кнопка старта -->
+                <button id="start-btn" class="btn-primary" onclick="tryStartGame()">НАЧАТЬ ИГРУ</button>
+            </div>
+            <div id="start-error" class="error-msg"></div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="room.js"></script>
+</body>
+
+</html>
+
+
+
+room.js 
+
+
+
+let roomConfig = {
+    code: '',
+    maxPlayers: 4,
+    players: []
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initLobby();
+});
+
+function initLobby() {
+    const myNick = localStorage.getItem('current_user_nick') || "Игрок";
+    const savedCode = localStorage.getItem('room_code');
+    const userRole = localStorage.getItem('user_role'); // 'host' или 'client'
+
+    if (!savedCode) {
+        alert("Ошибка: Код комнаты не найден. Вернитесь в меню.");
+        window.location.href = 'register.html';
+        return;
+    }
+
+    roomConfig.code = savedCode;
+
+    // --- ЛОГИКА ЗАГРУЗКИ ---
+
+    if (userRole === 'host') {
+        // Если мы ХОСТ: берем настройки из localStorage (которые сохранили при создании)
+        const savedMax = localStorage.getItem('room_max_players');
+        roomConfig.maxPlayers = savedMax ? parseInt(savedMax) : 4;
+
+        // Инициализируем игроков (Хост + пустота, боты добавляются вручную в лобби)
+        // Примечание: В реальном проекте хост тоже должен синхронизироваться с базой, 
+        // но для простоты оставим локальное управление ботами для хоста.
+        roomConfig.players = [{ name: myNick, isBot: false }];
+
+        // Обновляем базу, чтобы клиенты видели хоста
+        syncCurrentRoomToDb();
+
+    } else {
+        // Если мы КЛИЕНТ (присоединившийся):
+        // Загружаем ВСЕ данные из базы данных
+        const roomData = getRoomFromDatabase(roomConfig.code);
+
+        if (roomData) {
+            roomConfig.maxPlayers = roomData.maxPlayers;
+            roomConfig.players = roomData.players;
+        } else {
+            alert("Комната была удалена или не найдена.");
+            window.location.href = 'register.html';
+            return;
+        }
+    }
+
+    // Отрисовка интерфейса
+    document.getElementById('room-code-display').textContent = roomConfig.code;
+    renderSlots();
+    updateStatus();
+}
+
+// Вспомогательная функция синхронизации текущего состояния с базой
+function syncCurrentRoomToDb() {
+    const rooms = JSON.parse(localStorage.getItem('active_rooms') || '{}');
+    if (rooms[roomConfig.code]) {
+        // Сохраняем текущий список игроков (включая добавленных ботов) в базу
+        rooms[roomConfig.code].players = roomConfig.players;
+        localStorage.setItem('active_rooms', JSON.stringify(rooms));
+    }
+}
+
+
+function generateRoomCode() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let result = '';
+    for (let i = 0; i < 5; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
+// Отрисовка слотов (ОБНОВЛЕНО)
+function renderSlots() {
+    const grid = document.getElementById('players-grid');
+    grid.innerHTML = '';
+
+    // Рисуем занятые слоты
+    roomConfig.players.forEach((player, index) => {
+        const slot = document.createElement('div');
+        // Добавляем класс is-bot, если это бот
+        slot.className = `player-slot filled ${player.isBot ? 'is-bot' : ''}`;
+
+        // Кнопка удаления (крестик)
+        const removeBtn = player.isBot ?
+            `<button class="remove-bot-btn" onclick="removeBotByIndex(${index})">✖</button>` :
+            '';
+
+        slot.innerHTML = `
+            ${removeBtn}
+            <div class="slot-avatar">👤</div>
+            <div class="slot-name">${player.name}</div>
+            <div class="slot-status">Готов</div>
+        `;
+        grid.appendChild(slot);
+    });
+
+    // Рисуем пустые слоты
+    const emptySlotsCount = roomConfig.maxPlayers - roomConfig.players.length;
+
+    for (let i = 0; i < emptySlotsCount; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'player-slot';
+        slot.innerHTML = `
+            <div class="slot-avatar" style="color: #444;">+</div>
+            <div class="slot-status">Ожидание...</div>
+        `;
+        grid.appendChild(slot);
+    }
+}
+
+function updateStatus() {
+    const current = roomConfig.players.length;
+    const max = roomConfig.maxPlayers;
+
+    document.getElementById('current-players').textContent = current;
+    document.getElementById('max-players').textContent = max;
+
+    const percentage = (current / max) * 100;
+    document.getElementById('progress-bar-fill').style.width = percentage + '%';
+
+    const startBtn = document.getElementById('start-btn');
+    const errorDiv = document.getElementById('start-error');
+
+    if (errorDiv) errorDiv.textContent = "";
+    startBtn.disabled = false;
+    startBtn.textContent = "НАЧАТЬ ИГРУ";
+}
+
+function copyCode() {
+    const code = document.getElementById('room-code-display').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        alert("Код скопирован: " + code);
+    });
+}
+
+// --- ФУНКЦИИ УПРАВЛЕНИЯ БОТАМИ ---
+
+// 1. Добавить бота
+function simulateJoin() {
+    if (roomConfig.players.length >= roomConfig.maxPlayers) {
+        return;
+    }
+
+    const botNames = ["Выживший", "Сталкер", "Доктор", "Инженер", "Повар", "Мародер"];
+    const randomName = botNames[Math.floor(Math.random() * botNames.length)] + " " + Math.floor(Math.random() * 100);
+
+    roomConfig.players.push({ name: randomName, isBot: true });
+
+    renderSlots();
+    updateStatus();
+    syncCurrentRoomToDb();
+}
+
+// 2. Удалить ПОСЛЕДНЕГО бота (кнопка внизу)
+function removeLastBot() {
+    // Ищем последнего игрока, который является ботом
+    // Идем с конца массива
+    for (let i = roomConfig.players.length - 1; i >= 0; i--) {
+        if (roomConfig.players[i].isBot) {
+            roomConfig.players.splice(i, 1); // Удаляем из массива
+            renderSlots();
+            updateStatus();
+            syncCurrentRoomToDb();
+            return; // Выходим после удаления одного
+        }
+    }
+    // Если ботов нет
+    const errorDiv = document.getElementById('start-error');
+    errorDiv.textContent = "В комнате нет ботов для удаления.";
+    setTimeout(() => errorDiv.textContent = "", 2000);
+}
+
+// 3. Удалить конкретного бота по индексу (крестик на карточке)
+function removeBotByIndex(index) {
+    // Дополнительная проверка безопасности
+    if (roomConfig.players[index] && roomConfig.players[index].isBot) {
+        roomConfig.players.splice(index, 1);
+        renderSlots();
+        updateStatus();
+        syncCurrentRoomToDb();
+    }
+}
+
+// Попытка начать игру
+function tryStartGame() {
+    const current = roomConfig.players.length;
+    const max = roomConfig.maxPlayers;
+    const errorDiv = document.getElementById('start-error');
+
+    if (current < max) {
+        errorDiv.textContent = `Не хватает игроков! Зашло ${current} из ${max}.`;
+
+        const btn = document.getElementById('start-btn');
+        btn.style.transform = "translateX(5px)";
+        setTimeout(() => btn.style.transform = "translateX(0)", 100);
+        setTimeout(() => btn.style.transform = "translateX(-5px)", 200);
+        setTimeout(() => btn.style.transform = "translateX(0)", 300);
+
+    } else {
+        errorDiv.textContent = "";
+        alert("Все игроки в сборе! Переход к игре...");
+        // window.location.href = 'game.html';
+    }
+}
+
+
+
+room.css 
+
+
+
+/* --- СТИЛИ ДЛЯ ЛОББИ (room.css) --- */
+
+.lobby-wrapper {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0 auto;
+}
+
+
+/* Хедер с кодом */
+
+.lobby-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.room-info {
+    font-size: 1.2rem;
+}
+
+.code-value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-left: 10px;
+    letter-spacing: 2px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.small-btn {
+    width: auto;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+
+/* Сетка игроков */
+
+.players-grid-container {
+    min-height: 400px;
+}
+
+.players-grid-container h2 {
+    margin-top: 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+
+/* Карточка слота игрока */
+
+.player-slot {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed #444;
+    border-radius: 10px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+
+/* Заполненный слот */
+
+.player-slot.filled {
+    border: 2px solid var(--accent);
+    background: rgba(233, 69, 96, 0.1);
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.2);
+}
+
+.slot-avatar {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.player-slot.filled .slot-avatar {
+    opacity: 1;
+}
+
+.slot-name {
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0 5px;
+    word-break: break-word;
+}
+
+.slot-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.player-slot.filled .slot-status {
+    color: #4cd137;
+    /* Зеленый "Готов" */
+}
+
+
+/* Футер и прогресс бар */
+
+.lobby-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-block {
+    width: 100%;
+}
+
+.player-count {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #0f3460;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+    transition: width 0.3s ease;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.controls button {
+    width: auto;
+    flex: 1;
+    max-width: 200px;
+}
+
+
+/* Неактивная кнопка старта */
+
+#start-btn:disabled {
+    background: #444;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Красная кнопка удаления */
+
+.danger-btn {
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+}
+
+.danger-btn:hover {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+
+/* Крестик удаления на слоте игрока */
+
+.remove-bot-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 77, 77, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    display: none;
+    /* Скрыт по умолчанию */
+    padding: 0;
+}
+
+.remove-bot-btn:hover {
+    background: red;
+    transform: scale(1.1);
+}
+
+
+/* Показываем крестик только на заполненных слотах, если это бот */
+
+.player-slot.filled.is-bot .remove-bot-btn {
+    display: block;
+}
+
+
+/* Чтобы имя не наезжало на крестик */
+
+.slot-name {
+    margin-top: 5px;
+}

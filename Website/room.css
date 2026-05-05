@@ -1,0 +1,231 @@
+/* --- СТИЛИ ДЛЯ ЛОББИ (room.css) --- */
+
+.lobby-wrapper {
+    width: 100%;
+    max-width: 900px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 0 auto;
+}
+
+
+/* Хедер с кодом */
+
+.lobby-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.room-info {
+    font-size: 1.2rem;
+}
+
+.code-value {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-left: 10px;
+    letter-spacing: 2px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.small-btn {
+    width: auto;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+
+/* Сетка игроков */
+
+.players-grid-container {
+    min-height: 400px;
+}
+
+.players-grid-container h2 {
+    margin-top: 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+
+/* Карточка слота игрока */
+
+.player-slot {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed #444;
+    border-radius: 10px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+
+/* Заполненный слот */
+
+.player-slot.filled {
+    border: 2px solid var(--accent);
+    background: rgba(233, 69, 96, 0.1);
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.2);
+}
+
+.slot-avatar {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.player-slot.filled .slot-avatar {
+    opacity: 1;
+}
+
+.slot-name {
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0 5px;
+    word-break: break-word;
+}
+
+.slot-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.player-slot.filled .slot-status {
+    color: #4cd137;
+    /* Зеленый "Готов" */
+}
+
+
+/* Футер и прогресс бар */
+
+.lobby-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-block {
+    width: 100%;
+}
+
+.player-count {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #0f3460;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+    transition: width 0.3s ease;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.controls button {
+    width: auto;
+    flex: 1;
+    max-width: 200px;
+}
+
+
+/* Неактивная кнопка старта */
+
+#start-btn:disabled {
+    background: #444;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Красная кнопка удаления */
+
+.danger-btn {
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+}
+
+.danger-btn:hover {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+
+/* Крестик удаления на слоте игрока */
+
+.remove-bot-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 77, 77, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    display: none;
+    /* Скрыт по умолчанию */
+    padding: 0;
+}
+
+.remove-bot-btn:hover {
+    background: red;
+    transform: scale(1.1);
+}
+
+
+/* Показываем крестик только на заполненных слотах, если это бот */
+
+.player-slot.filled.is-bot .remove-bot-btn {
+    display: block;
+}
+
+
+/* Чтобы имя не наезжало на крестик */
+
+.slot-name {
+    margin-top: 5px;
+}
